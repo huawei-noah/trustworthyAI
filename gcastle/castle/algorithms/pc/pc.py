@@ -203,6 +203,8 @@ def orient(skeleton, sep_set, priori_knowledge=None):
             if cpdag[i, j] * cpdag[j, i] == 1:
                 # rule1
                 for i, j in permutations(ij, 2):
+                    if cpdag[i, j] * cpdag[j, i] != 1:
+                        break  # already oriented by a previous rule
                     all_k = [x for x in columns if x not in ij]
                     for k in all_k:
                         if cpdag[k, i] == 1 and cpdag[i, k] == 0 \
@@ -210,6 +212,8 @@ def orient(skeleton, sep_set, priori_knowledge=None):
                             cpdag[j, i] = 0
                 # rule2
                 for i, j in permutations(ij, 2):
+                    if cpdag[i, j] * cpdag[j, i] != 1:
+                        break  # already oriented by a previous rule
                     all_k = [x for x in columns if x not in ij]
                     for k in all_k:
                         if (cpdag[i, k] == 1 and cpdag[k, i] == 0) \
@@ -217,6 +221,8 @@ def orient(skeleton, sep_set, priori_knowledge=None):
                             cpdag[j, i] = 0
                 # rule3
                 for i, j in permutations(ij, 2):
+                    if cpdag[i, j] * cpdag[j, i] != 1:
+                        break  # already oriented by a previous rule
                     for kl in sep_set.keys():  # k and l are nonadjacent.
                         k, l = kl
                         # if i——k——>j and  i——l——>j
@@ -231,6 +237,8 @@ def orient(skeleton, sep_set, priori_knowledge=None):
                             cpdag[j, i] = 0
                 # rule4
                 for i, j in permutations(ij, 2):
+                    if cpdag[i, j] * cpdag[j, i] != 1:
+                        break  # already oriented by a previous rule
                     for kj in sep_set.keys():  # k and j are nonadjacent.
                         if j not in kj:
                             continue
