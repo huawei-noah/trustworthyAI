@@ -1,0 +1,188 @@
+{
+  "common": {
+    "datasets": [
+      "LOOP_SEATTLE/5T",
+      "LOOP_SEATTLE/H",
+      "bitbrains_rnd/5T",
+      "bizitobs_l2c/5T",
+      "bizitobs_application",
+      "solar/10T",
+      "solar/H",
+      "SZ_TAXI/15T",
+      "us_births/D",
+      "saugeenday/D",
+      "M_DENSE/H",
+      "jena_weather/H",
+      "jena_weather/10T",
+      "ett2/15T",
+      "bizitobs_service",
+      "ett2/H",
+      "ett1/15T",
+      "ett1/H",
+      "electricity/H",
+      "electricity/15T",
+      "kdd_cup_2018_with_missing/H",
+      "bitbrains_fast_storage/5T",
+      "electricity/D",
+      "electricity/W",
+      "m4_monthly",
+      "m4_quarterly",
+      "m4_yearly",
+      "m4_daily",
+      "m4_hourly",
+      "m4_weekly",
+      "solar/D",
+      "kdd_cup_2018_with_missing/D",
+      "bitbrains_fast_storage/H",
+      "bitbrains_rnd/H",
+      "bizitobs_l2c/H",
+      "car_parts_with_missing",
+      "covid_deaths",
+      "ett1/D",
+      "hierarchical_sales/D",
+      "hierarchical_sales/W",
+      "hospital",
+      "LOOP_SEATTLE/D",
+      "M_DENSE/D",
+      "restaurant",
+      "saugeenday/M",
+      "SZ_TAXI/H",
+      "temperature_rain_with_missing",
+      "us_births/W"
+    ],
+    "prediction_length": 96,
+    "val_batch_size": null,
+    "num_workers": 4,
+    "num_instances_per_series": 8,
+    "val_fraction": 0.1,
+    "temperature_alpha": 0.2,
+    "epoch_size": null,
+    "storage_env_var": "GIFT_EVAL",
+    "prompt_len": 10,
+    "prompt_init_mode": "anchor_delta",
+    "data_init": true,
+    "context_aware": true,
+    "n_stats": 10,
+    "ctx_rank": 4,
+    "ctx_hidden": 32,
+    "ctx_mlp_layers": 2,
+    "segmented": true,
+    "max_segments": 16,
+    "seg_attn_dim": 64,
+    "seg_attn_heads": 4,
+    "seg_mode": "adaptive_horizon",
+    "min_seg_len": 48,
+    "season_period": 48,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "epochs": 100,
+    "grad_clip": 1.0,
+    "min_future": 8,
+    "val_min_future": 2,
+    "horizon_mask_tasks": [
+      "electricity/D",
+      "electricity/W",
+      "m4_monthly",
+      "m4_quarterly",
+      "m4_yearly",
+      "m4_daily",
+      "m4_hourly",
+      "m4_weekly",
+      "solar/D",
+      "kdd_cup_2018_with_missing/D",
+      "bitbrains_fast_storage/H",
+      "bitbrains_rnd/H",
+      "bizitobs_l2c/H",
+      "car_parts_with_missing",
+      "covid_deaths",
+      "ett1/D",
+      "hierarchical_sales/D",
+      "hierarchical_sales/W",
+      "hospital",
+      "LOOP_SEATTLE/D",
+      "M_DENSE/D",
+      "restaurant",
+      "saugeenday/M",
+      "SZ_TAXI/H",
+      "temperature_rain_with_missing",
+      "us_births/W"
+    ]
+  },
+  "models": {
+    "chronos2": {
+      "defaults": {
+        "model_id": "amazon/chronos-2",
+        "torch_dtype": "float32",
+        "batch_size": 24,
+        "prompt_gate_init": -3.0,
+        "ctx_gate_init": -3.0,
+        "patience": 25,
+        "grad_accum_steps": 2,
+        "masked_mean_loss": true,
+        "stop_epoch": 12,
+        "strict_test_cut": true
+      },
+      "contexts": {
+        "4096": {
+          "max_series_per_task": 5000
+        },
+        "8192": {
+          "max_series_per_task": 2000
+        }
+      }
+    },
+    "patchtst_r1": {
+      "defaults": {
+        "precision": "bf16",
+        "norm_mode": "revin_official",
+        "min_forecast_span": 128,
+        "batch_size": 24,
+        "val_instances": 4,
+        "max_series_per_task": 2000,
+        "patience": 25,
+        "grad_accum_steps": 2,
+        "stop_epoch": 25
+      },
+      "contexts": {
+        "4096": {
+          "prompt_gate_init": 0.0,
+          "ctx_gate_init": 0.0
+        },
+        "8064": {
+          "prompt_gate_init": -3.0,
+          "ctx_gate_init": -3.0
+        }
+      }
+    },
+    "timesfm25": {
+      "defaults": {
+        "model_id": "google/timesfm-2.5-200m-pytorch",
+        "precision": "bf16",
+        "prompt_gate_init": 2.0,
+        "ctx_gate_init": 2.0,
+        "no_normalize_inputs": false,
+        "target_clip": 20.0,
+        "point_loss_weight": 0.0,
+        "patience": 12,
+        "stop_epoch": 12
+      },
+      "contexts": {
+        "16384": {
+          "batch_size": 12,
+          "max_series_per_task": 3000,
+          "grad_accum_steps": 4
+        },
+        "4096": {
+          "batch_size": 24,
+          "max_series_per_task": 2000,
+          "grad_accum_steps": 2
+        },
+        "8192": {
+          "batch_size": 24,
+          "max_series_per_task": 3000,
+          "grad_accum_steps": 2
+        }
+      }
+    }
+  }
+}
