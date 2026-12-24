@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv*/
+.env
+runs*/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.csv
+*.log
+.DS_Store
+*.ckpt
+*.onnx
+*.pkl
+*.npz
+.ruff_cache/

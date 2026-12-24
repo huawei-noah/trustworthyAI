@@ -34,3 +34,9 @@ This repository is a collection of trustworthy AI related works from Huawei Noah
 - **Tests and evaluation**: [`TabbyTSFM/tests`](TabbyTSFM/tests) covers the release contract, checkpoint loading across every accepted layout, and the GIFT-Eval script end to end; [`TabbyTSFM/benchmarks`](TabbyTSFM/benchmarks) holds the benchmark harnesses for GIFT-Eval and TIME (forecasting), UCR (classification), and TSB-AD (anomaly detection).
 - **The weights** are published on Hugging Face at [`paris-noah/Tabby`](https://huggingface.co/paris-noah/Tabby)
  
+
+---
+
+### PaCTS
+
+[PaCTS](research/PaCTS/) generates instance-adaptive prompts from time-series history while keeping the forecasting model frozen. The [ICLR 2027 implementation](research/PaCTS/README.md) includes univariate training on GIFT-Eval, evaluation on GIFT-Eval and TIME, and multivariate inference with Chronos-2.
